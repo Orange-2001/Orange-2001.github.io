@@ -1,0 +1,21 @@
+[site]
+title = "Peicheng Liu"
+description = "Personal homepage of Peicheng Liu — PhD student working on Rydberg atoms."
+last_updated = "December 2026"
+
+[author]
+name = "Peicheng Liu"
+title = "PhD Student"
+institution = ""
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"

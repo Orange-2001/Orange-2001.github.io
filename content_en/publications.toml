@@ -1,0 +1,4 @@
+type = "publication"
+title = "Publications"
+description = "A list of my papers and preprints, updated regularly."
+source = "publications.bib"

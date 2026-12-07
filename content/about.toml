@@ -1,0 +1,28 @@
+type = "about"
+title = "关于我"
+
+[profile]
+research_interests = [
+  "Rydberg 原子",
+]
+
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "关于我"
+
+# 有论文之后，把下面这段的注释去掉，首页就会显示「精选论文」板块
+# （在 publications.bib 里给想置顶的论文加上 selected={true}）
+# [[sections]]
+# id = "featured_publications"
+# type = "publications"
+# title = "精选论文"
+# filter = "selected"
+# limit = 5
+
+[[sections]]
+id = "news"
+type = "list"
+title = "最新动态"
+source = "news.toml"
