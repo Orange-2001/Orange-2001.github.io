@@ -1,3 +1,5 @@
-我是博士研究生，目前的研究方向是 **Rydberg 原子**。
+I am a PhD student working on **Rydberg atoms**, focusing on high-fidelity quantum control and microwave sensing with Rydberg ensembles.
 
-如果你对我的研究感兴趣，或者想交流讨论，欢迎通过 [邮箱](mailto:lpcemail@163.com) 与我联系。
+I also study **exciton-polariton condensates** in perovskite microcavities, where we work on mode selection and the dynamical evolution of polariton condensates.
+
+Feel free to reach out by [email](mailto:lpcemail@163.com) if you would like to discuss research.

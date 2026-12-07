@@ -1,4 +1,4 @@
 type = "publication"
-title = "论文"
-description = "我的论文与预印本列表，持续更新中。"
+title = "Publications"
+description = "A list of my papers on Rydberg atoms, quantum control, and exciton-polariton condensates."
 source = "publications.bib"

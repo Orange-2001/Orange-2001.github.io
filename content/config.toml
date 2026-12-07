@@ -1,23 +1,23 @@
 [site]
-title = "刘沛城"
-description = "刘沛城（Peicheng Liu）的个人主页 —— 博士研究生，研究方向为 Rydberg 原子。"
+title = "Peicheng Liu"
+description = "Peicheng Liu — PhD student working on Rydberg atoms and exciton-polariton condensates."
 favicon = "/favicon.svg"
-last_updated = "2026年12月"
+last_updated = "December 2026"
 
 [author]
-name = "刘沛城"
-title = "博士研究生"
-# TODO: 填写你的学校 / 院系，例如 "XX大学 物理学院"
+name = "Peicheng Liu"
+title = "PhD Student"
+# Fill in your school / department, e.g. "Department of Physics, XX University"
 institution = ""
 avatar = "/bio.jpg"
 
 [social]
-# 留空的项会自动隐藏，可随时补充
+# Fields left empty are hidden automatically
 email = "lpcemail@163.com"
-location = "北京，中国"
+location = "Beijing, China"
 location_url = "https://www.google.com/maps/place/Beijing"
 location_details = [
-  "中国 北京"
+  "Beijing, China"
 ]
 github = "https://github.com/Orange-2001"
 # google_scholar = "https://scholar.google.com/citations?user=XXXX"
@@ -32,29 +32,26 @@ enable_likes = true
 enable_one_page_mode = false
 
 [i18n]
-enabled = true
-locales = ["zh", "en"]
-default_locale = "zh"
-# "auto" means the locale will be determined by the browser's language setting, "fixed" means the locale will be fixed to the default locale (but can be switched still, if you want to disable, set "enable=false")
+# English-only site: language switcher disabled
+enabled = false
+locales = ["en"]
+default_locale = "en"
 mode = "fixed"
-fixed_locale = "zh"
-# If true, PRISM will remember user's language preference in browser's localStorage
-persist = true
-# Show a language switcher on the top right corner
-switcher = true
+fixed_locale = "en"
+persist = false
+switcher = false
 
 [i18n.labels]
-zh = "中文"
 en = "English"
 
 [[navigation]]
-title = "关于我"
+title = "About"
 type = "page"
 target = "about"
 href = "/"
 
 [[navigation]]
-title = "论文"
+title = "Publications"
 type = "page"
 target = "publications"
 href = "/publications"
