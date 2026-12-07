@@ -1,0 +1,40 @@
+primary_name: "Peicheng Liu"
+secondary_name: ""
+navbar_name: "Peicheng Liu"
+
+positions:
+- name: PhD Student
+- name: Space Engineering University
+
+email: "lpcemail@163.com"
+# cv_link: link-to-your-cv-file
+# gscholar: your_google_scholar_id
+github: Orange-2001
+# twitter: your_twitter_id
+# linkedin: your-linked-in-id
+orcid: 0009-0004-7278-4227
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>
+    I am a PhD student working on <b>Rydberg atoms</b>, with a focus on high-fidelity quantum control
+    and microwave sensing using Rydberg ensembles.
+  </p>
+  <p>
+    I also study <b>exciton-polariton condensates</b> in perovskite microcavities, where we work on
+    mode selection and the dynamical evolution of polariton condensates.
+  </p>
+  <p>
+    Feel free to reach out by <a href="mailto:lpcemail@163.com">email</a> if you would like to discuss research.
+  </p>
+
+portrait_url: /assets/images/photos/portrait.jpg
+# portrait_caption: optional caption shown on hover
+
+education:
+- name: Space Engineering University
+  position: >-
+    Ph.D. Student
+  date: ""
+
+awards: []

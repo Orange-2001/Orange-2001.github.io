@@ -1,0 +1,20 @@
+# Site settings
+baseurl: "" # user site served from the repository root
+title: "Peicheng Liu"
+description: "Academic homepage of Peicheng Liu — PhD student working on Rydberg atoms."
+
+# Build settings
+markdown: kramdown
+plugins:
+  - jekyll-email-protect
+
+# timezone: Asia/Shanghai
+
+collections:
+  - publications
+  - news
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

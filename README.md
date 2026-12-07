@@ -1,141 +1,125 @@
-<div align="center">
-  <img src="./logo.png" alt="PRISM Logo" height="100"/>
-</div>
+# 刘沛城 · 学术主页
 
-# PRISM
+基于 [luost26/academic-homepage](https://github.com/luost26/academic-homepage)（Jekyll + Bootstrap）搭建的个人学术主页，并额外加入了 **GitHub 项目展示**。
 
-**English** · [中文](README_cn.md) · [Demo](https://prism-demo.pages.dev)  · [Changelog](CHANGELOG.md)
+- 线上地址：<https://orange-2001.github.io/>
+- 部署方式：GitHub Pages，main 分支根目录直接构建（Jekyll 3.10）
 
-**If you like this project, please give it a star ⭐️**
-
-PRISM stands for **P**ortfolio & **R**esearch **I**nterface **S**ite **M**aker. It is a modern, configurable, and high-performance personal website template built with Next.js, Tailwind CSS, and TypeScript. It is designed for researchers, developers, and academics to showcase their work, publications, and portfolio with ease.
-
-Feel free to customize your own version of PRISM with coding agents.
-
-![PRISM Preview](screenshot.png)
-
-## ✨ Features
-
-*   **📄 Configuration-Driven**: Manage your entire site's content using simple `TOML`, `Markdown`, and `BibTeX` files in the `content/` directory. No code changes required for content updates!
-*   **📚 BibTeX Support**: Directly render your publications from a `.bib` file. Includes search, filtering (Year, Type), and automatic citation generation.
-*   **🎨 Modern Design**: Clean, responsive UI with a beautiful serif/sans-serif typography pairing, smooth animations (Framer Motion), and Dark Mode support.
-*   **⚡️ High Performance**: Built on Next.js 20 with Turbopack. Static export ensures blazing fast load times and easy deployment.
-*   **🔍 SEO Optimized**: Dynamic metadata generation for every page.
-*   **🧩 Dynamic Routing**: Easily add new pages by simply creating a config file.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-*   Node.js 22 or later
-    *   **Important**: Please download and install Node.js manually from [https://nodejs.org/en/download](https://nodejs.org/en/download).
-    *   Better not to use the pre-installed version on your system, as it may be outdated or incompatible.
-*   npm, pnpm, or yarn
-
-### Installation
-
-1.  **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/xyjoey/PRISM.git
-    cd PRISM
-    ```
-
-2.  **Install dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3.  **Run the development server:**
-
-    ```bash
-    npm run dev
-    ```
-
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## 🛠️ Configuration
-
-All content lives in the `content/` directory.
-
-### 1. Global Site Config (`content/config.toml`)
-Configure your site title, author details, social links, and navigation menu here.
-
-```toml
-[site]
-title = "Your Name"
-description = "Personal website of Your Name"
-url = "https://your-website.com"
-
-[author]
-name = "Your Name"
-title = "PhD Student / Researcher"
-# ...
-
-[features]
-enable_likes = true
-```
-
-### 2. Homepage (`content/about.toml`)
-Customize the "About" section, "News", and "Selected Publications" on the homepage.
-
-### 3. Publications (`content/publications.bib`)
-Export your publications from Google Scholar, Zotero, or Mendeley to `content/publications.bib`. PRISM automatically parses this file to generate your Publications page. Customize the display of publications by changing `selected`, `preview` and `description` keys in the bib file. 
-
-Publication titles support a subset of BibTeX inline formatting commands, including `\textit{}`, `\emph{}`, `\textbf{}`, `\textsc{}`, `\textsuperscript{}` and `\textsubscript{}`.
-
-### 4. Adding New Pages
-To add a new page (e.g., "Projects"), create a TOML file in `content/` (e.g., `content/projects.toml`) and add it to the `navigation` list in `content/config.toml`.
-
-Supported page types:
-*   `text`: Renders Markdown content (Great for CVs, Bio).
-*   `card`: Renders a list of cards (Great for Projects, Awards). Content of each card item supports Markdown.
-*   `publication`: Renders the full publications list with filters.
-
-### 5. I18N Support (`content_<locale>/`)
-PRISM now supports i18n, i.e., multi-language.
-
-*   Default language lives in `content/`.
-*   Additional languages live in `content_<locale>/` (for example: `content_zh/`, `content_en/`).
-*   Keep the same filenames across directories. Example:
-    *   `content/cv.md` (default)
-    *   `content_zh/cv.md`
-*   If a localized file is missing, PRISM automatically falls back to the default `content/` version.
-
-Configure language behavior in `content/config.toml`:
-
-## 📦 Deployment
-
-PRISM is optimized for static deployment.
-
-```bash
-npm run build
-```
-
-This generates a static `out/` directory that can be hosted anywhere.
-
-👉 **[Read the full Deployment Guide](docs/deployment.md)** for instructions on deploying to **GitHub Pages** and **Cloudflare Pages**.
-
-## 📂 Project Structure
+## 目录结构
 
 ```
-PRISM/
-├── content/              # All user-editable content (TOML, BibTeX, MD)
-├── public/               # Static assets (images, papers)
-├── src/
-│   ├── app/              # Next.js App Router
-│   ├── components/       # React components
-│   ├── lib/              # Utility functions (parsers, config loaders)
-│   └── types/            # TypeScript definitions
-├── next.config.ts        # Next.js configuration
-└── tailwind.config.ts    # Tailwind CSS configuration
+├── _config.yml          # 站点标题、描述、baseurl
+├── _data/
+│   ├── profile.yml      # 姓名、身份、单位、邮箱、GitHub / ORCID、个人简介
+│   ├── navigation.yml   # 顶部导航（Home / Publications / Projects）
+│   ├── display.yml      # 首页各板块开关（新闻、精选论文、项目）
+│   ├── projects.yml     # ★ 项目展示配置（GitHub 用户名 / 排除 / 置顶 / 改写）
+│   └── authors.yml      # 论文作者里加粗显示的姓名
+├── _publications/       # 论文条目（每个 .md 一篇），按年份分文件夹
+├── _news/               # 新闻条目（文件名 = 日期）
+├── assets/images/photos/portrait.jpg   # 头像
+├── assets/js/projects.js               # 项目展示脚本（读 GitHub API）
+├── projects.html        # 项目页
+└── publications.html    # 论文页
 ```
 
-## 🤝 Contributing
+## 本地预览
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+```powershell
+$env:Path = "C:\Ruby33-x64\bin;C:\Ruby33-x64\msys64\mingw64\bin;" + $env:Path
+$env:JEKYLL_NO_BUNDLER_REQUIRE = "true"   # 跳过 Bundler，直接用本机 gem
+jekyll serve            # 打开 http://127.0.0.1:4000
+```
 
-## 📄 License
+> 必须设置 `JEKYLL_NO_BUNDLER_REQUIRE`，否则 Jekyll 会尝试用 Bundler 解析 Gemfile 并报错。
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## 修改内容
+
+### 1. 个人信息
+
+编辑 `_data/profile.yml`：
+
+```yaml
+primary_name: "Peicheng Liu"
+positions: ["PhD Student", "Space Engineering University"]
+email: "lpcemail@163.com"
+github: "Orange-2001"
+orcid: "0009-0004-7278-4227"
+portrait_url: "/assets/images/photos/portrait.jpg"
+short_bio: |
+  <p>...</p>
+```
+
+- 头像：直接覆盖 `assets/images/photos/portrait.jpg`（建议正方形）。
+  **注意**：GitHub Pages 有缓存，如果线上头像没变，请把文件名改掉（例如 `portrait-2.jpg`）并同步修改 `portrait_url`。
+
+### 2. 新增论文
+
+在 `_publications/<年份>/` 下新建 md，例如 `_publications/2026/my-paper.md`：
+
+```yaml
+---
+title: "论文标题"
+date: 2026-12-01
+selected: true          # 是否进首页「Selected Publications」
+pub: "Chinese Journal of Physics"
+pub_date: "2026"
+authors:
+  - Peicheng Liu
+  - Ao-Lin Guo
+links:
+  DOI: https://doi.org/10.xxxx/xxxx
+---
+```
+
+- `authors` 里出现 `_data/authors.yml` 中配置的名字会自动加粗。
+- 加 `cover: /assets/images/covers/xxx.png` 可显示论文封面图（不加则整行文字排版）。
+- 作者名后加 `*`（共同一作）或 `#`（通讯作者）会自动生成脚注标记。
+
+### 3. 新增动态
+
+在 `_news/` 下新建 `2026-12-07-something.md`，`title` 即显示内容。
+
+### 4. 项目展示（本仓库新增）
+
+`_data/projects.yml`：
+
+```yaml
+github_user: "Orange-2001"     # GitHub 用户名
+exclude:                       # 不想展示的仓库
+  - Orange.github.io
+featured:                      # 置顶（按顺序）
+  - Orange-2001.github.io
+overrides:                     # 覆盖仓库标题/简介（GitHub 上没写 description 时很有用）
+  Orange-2001.github.io:
+    name: "Personal Academic Homepage"
+    description: "Source of this website ..."
+```
+
+- 数据来源：浏览器端调用 `https://api.github.com/users/<github_user>/repos`，自动过滤 fork / 归档 / 私有仓库，按「置顶 → 星标数 → 最近更新」排序。
+- 每张卡片显示：仓库名、简介、语言、星标数、最近更新时间、Demo 链接（仓库设置了 homepage 时）、GitHub 链接；点击标题或 GitHub 链接跳转到仓库。
+- 星标数每小时自动刷新（localStorage 缓存 1 小时；API 不可用时显示缓存）。
+- 新增仓库无需改代码，Push 到 GitHub 后自动出现在项目页（最多 100 个）。
+- 首页展示条数由 `_data/display.yml` 的 `projects_preview_count` 控制；关闭项目板块把 `show_projects` 设为 `false`。
+
+## 部署
+
+推送到 main 即自动触发 GitHub Pages 构建（约 1 分钟）：
+
+```powershell
+git add -A
+git commit -m "更新内容"
+git push
+```
+
+## 回滚
+
+旧版（PRISM / Next.js）站点保存在 `prism-legacy` 分支：
+
+```powershell
+git checkout prism-legacy -- .
+git commit -m "回滚到 PRISM 版本"
+git push
+```
+
+若 Pages 构建方式被改动，需要在仓库 Settings → Pages 里改回 `Deploy from a branch` → `main` → `/ (root)`。

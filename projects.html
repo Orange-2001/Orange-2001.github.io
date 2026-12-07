@@ -1,0 +1,31 @@
+---
+layout: default
+title: Projects
+navbar_title: Projects
+---
+
+<div class="row">
+    <div class="col-12 col-lg-11">
+        <h2 class="pt-4 pb-1">Projects</h2>
+        <p class="text-muted mb-3">
+            Open-source work I maintain on GitHub.
+            Star counts are fetched live from the GitHub API.
+        </p>
+
+        <div id="github-projects"
+             class="row"
+             data-github-projects
+             data-config='{{ site.data.projects | jsonify | escape }}'>
+        </div>
+
+        <p class="small text-muted mt-2" id="github-projects-status">
+            Loading repositories from GitHub…
+        </p>
+
+        <p class="small mt-3">
+            <a href="https://github.com/{{ site.data.projects.github_user }}" target="_blank" rel="noopener">
+                Browse all repositories on GitHub <i class="fas fa-angle-double-right"></i>
+            </a>
+        </p>
+    </div>
+</div>
