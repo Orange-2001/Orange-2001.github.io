@@ -7,9 +7,8 @@ last_updated = "December 2026"
 [author]
 name = "Peicheng Liu"
 title = "PhD Student"
-# Fill in your school / department, e.g. "Department of Physics, XX University"
-institution = ""
-avatar = "/bio.jpg"
+institution = "Space Engineering University"
+avatar = "/avatar.jpg"
 
 [social]
 # Fields left empty are hidden automatically
@@ -20,8 +19,8 @@ location_details = [
   "Beijing, China"
 ]
 github = "https://github.com/Orange-2001"
+orcid = "https://orcid.org/0009-0004-7278-4227"
 # google_scholar = "https://scholar.google.com/citations?user=XXXX"
-# orcid = "https://orcid.org/0000-0000-0000-0000"
 # linkedin = "https://www.linkedin.com/in/XXXX"
 
 [features]
