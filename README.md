@@ -3,7 +3,7 @@
 基于 [luost26/academic-homepage](https://github.com/luost26/academic-homepage)（Jekyll + Bootstrap）搭建的个人学术主页，并额外加入了 **GitHub 项目展示**。
 
 - 线上地址：<https://orange-2001.github.io/>
-- 部署方式：GitHub Pages，main 分支根目录直接构建（Jekyll 3.10）
+- 部署方式：GitHub Pages，main 分支根目录直接构建（Jekyll）
 
 ## 目录结构
 
@@ -13,12 +13,14 @@
 │   ├── profile.yml      # 姓名、身份、单位、邮箱、GitHub / ORCID、个人简介
 │   ├── navigation.yml   # 顶部导航（Home / Publications / Projects）
 │   ├── display.yml      # 首页各板块开关（新闻、精选论文、项目）
-│   ├── projects.yml     # ★ 项目展示配置（GitHub 用户名 / 排除 / 置顶 / 改写）
+│   ├── projects.yml     # 项目展示配置（GitHub 用户名 / 排除 / 置顶 / 改写）
+│   ├── repos.json       # 项目数据（由脚本自动生成，勿手改）
 │   └── authors.yml      # 论文作者里加粗显示的姓名
 ├── _publications/       # 论文条目（每个 .md 一篇），按年份分文件夹
 ├── _news/               # 新闻条目（文件名 = 日期）
+├── scripts/fetch_projects.py           # 从 GitHub API 拉取项目数据
+├── .github/workflows/update-projects.yml  # 每天自动刷新项目数据
 ├── assets/images/photos/portrait.jpg   # 头像
-├── assets/js/projects.js               # 项目展示脚本（读 GitHub API）
 ├── projects.html        # 项目页
 └── publications.html    # 论文页
 ```
@@ -80,9 +82,9 @@ links:
 
 在 `_news/` 下新建 `2026-12-07-something.md`，`title` 即显示内容。
 
-### 4. 项目展示（本仓库新增）
+### 4. 项目展示
 
-`_data/projects.yml`：
+配置写在 `_data/projects.yml`：
 
 ```yaml
 github_user: "Orange-2001"     # GitHub 用户名
@@ -90,17 +92,26 @@ exclude:                       # 不想展示的仓库
   - Orange.github.io
 featured:                      # 置顶（按顺序）
   - Orange-2001.github.io
-overrides:                     # 覆盖仓库标题/简介（GitHub 上没写 description 时很有用）
+overrides:                     # 覆盖标题/简介（GitHub 上没写 description 时很有用）
   Orange-2001.github.io:
     name: "Personal Academic Homepage"
     description: "Source of this website ..."
 ```
 
-- 数据来源：浏览器端调用 `https://api.github.com/users/<github_user>/repos`，自动过滤 fork / 归档 / 私有仓库，按「置顶 → 星标数 → 最近更新」排序。
-- 每张卡片显示：仓库名、简介、语言、星标数、最近更新时间、Demo 链接（仓库设置了 homepage 时）、GitHub 链接；点击标题或 GitHub 链接跳转到仓库。
-- 星标数每小时自动刷新（localStorage 缓存 1 小时；API 不可用时显示缓存）。
-- 新增仓库无需改代码，Push 到 GitHub 后自动出现在项目页（最多 100 个）。
-- 首页展示条数由 `_data/display.yml` 的 `projects_preview_count` 控制；关闭项目板块把 `show_projects` 设为 `false`。
+工作原理：
+
+1. `scripts/fetch_projects.py` 调用 GitHub API，取回该用户的公开仓库（自动过滤 fork / 归档 / 排除项），按「置顶 → 星标数 → 最近更新」排序，写入 `_data/repos.json`；
+2. `_data/repos.json` 由 Jekyll 在构建时直接渲染成卡片，**不依赖浏览器请求**（无跨域问题、无 API 限流、无 JS 也能显示）；
+3. `.github/workflows/update-projects.yml` 每天 03:17 UTC 以及每次修改 `projects.yml` 时自动重新生成（也可在 Actions 页面手动 `Run workflow`）。
+
+卡片显示：仓库名、简介、语言、星标数、最近更新时间、Demo 链接（仓库设置了 homepage 时）、GitHub 链接。首页展示条数由 `_data/display.yml` 的 `projects_preview_count` 控制；关闭项目板块把 `show_projects` 设为 `false`。
+
+本地手动刷新一次数据：
+
+```powershell
+pip install pyyaml
+python scripts/fetch_projects.py
+```
 
 ## 部署
 

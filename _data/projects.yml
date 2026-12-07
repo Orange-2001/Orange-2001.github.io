@@ -1,4 +1,4 @@
-# GitHub project showcase settings (used by assets/js/projects.js)
+# GitHub project showcase settings (read by scripts/fetch_projects.py)
 
 # Whose public repositories are listed
 github_user: Orange-2001
@@ -16,5 +16,5 @@ overrides:
   Orange-2001.github.io:
     name: Personal Academic Homepage
     description: >-
-      Source of this website — a static academic homepage with publications,
+      Source of this website 鈥?a static academic homepage with publications,
       news, and a live GitHub project showcase.

@@ -4,28 +4,33 @@ title: Projects
 navbar_title: Projects
 ---
 
+{% assign projects = site.data.repos.projects %}
+
 <div class="row">
     <div class="col-12 col-lg-11">
         <h2 class="pt-4 pb-1">Projects</h2>
         <p class="text-muted mb-3">
-            Open-source work I maintain on GitHub.
-            Star counts are fetched live from the GitHub API.
+            Open-source work I maintain on GitHub. Star counts are refreshed automatically from the GitHub API.
         </p>
 
-        <div id="github-projects"
-             class="row"
-             data-github-projects
-             data-config='{{ site.data.projects | jsonify | escape }}'>
+        <div class="row">
+            {% for project in projects %}
+            {% include widgets/project_item.html project=project %}
+            {% endfor %}
         </div>
 
-        <p class="small text-muted mt-2" id="github-projects-status">
-            Loading repositories from GitHub…
+        {% if projects.size == 0 %}
+        <p class="small text-muted">
+            No public repositories yet.
+            <a href="https://github.com/{{ site.data.repos.github_user }}" target="_blank" rel="noopener">Open my GitHub profile</a>
         </p>
+        {% endif %}
 
         <p class="small mt-3">
-            <a href="https://github.com/{{ site.data.projects.github_user }}" target="_blank" rel="noopener">
+            <a href="https://github.com/{{ site.data.repos.github_user }}" target="_blank" rel="noopener">
                 Browse all repositories on GitHub <i class="fas fa-angle-double-right"></i>
             </a>
         </p>
+        <p class="small text-muted">Last synced: {{ site.data.repos.generated_at }}</p>
     </div>
 </div>

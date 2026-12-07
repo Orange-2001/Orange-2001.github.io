@@ -1,0 +1,50 @@
+name: Update project showcase
+
+# Regenerates _data/repos.json (name, description, stars, language, links) from
+# the GitHub API so the site can render project cards at build time.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"      # daily, 03:17 UTC (11:17 Beijing time)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "_data/projects.yml"
+      - "scripts/fetch_projects.py"
+      - ".github/workflows/update-projects.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+
+      - name: Fetch repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/fetch_projects.py
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- _data/repos.json; then
+            echo "No changes to _data/repos.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/repos.json
+          git commit -m "chore: refresh GitHub project data"
+          git push

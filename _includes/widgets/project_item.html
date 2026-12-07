@@ -1,0 +1,66 @@
+{% assign p = include.project %}
+{% case p.language %}
+{% when "TypeScript" %}{% assign lang_color = "#3178c6" %}
+{% when "JavaScript" %}{% assign lang_color = "#f1e05a" %}
+{% when "Python" %}{% assign lang_color = "#3572A5" %}
+{% when "C++" %}{% assign lang_color = "#f34b7d" %}
+{% when "C" %}{% assign lang_color = "#555555" %}
+{% when "C#" %}{% assign lang_color = "#178600" %}
+{% when "Java" %}{% assign lang_color = "#b07219" %}
+{% when "Go" %}{% assign lang_color = "#00ADD8" %}
+{% when "Rust" %}{% assign lang_color = "#dea584" %}
+{% when "HTML" %}{% assign lang_color = "#e34c26" %}
+{% when "CSS" %}{% assign lang_color = "#563d7c" %}
+{% when "Shell" %}{% assign lang_color = "#89e051" %}
+{% when "Jupyter Notebook" %}{% assign lang_color = "#DA5B0B" %}
+{% when "MATLAB" %}{% assign lang_color = "#e16737" %}
+{% when "TeX" %}{% assign lang_color = "#3D6117" %}
+{% when "Vue" %}{% assign lang_color = "#41b883" %}
+{% else %}{% assign lang_color = "#8b949e" %}
+{% endcase %}
+
+<div class="{% if include.compact %}col-12{% else %}col-12 col-md-6 col-xl-6 d-flex align-items-stretch{% endif %} mb-3">
+    <div class="card border-0 shadow-sm rounded-xl project-card w-100">
+        <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-start mb-1">
+                <h6 class="mb-0 mr-2 project-title">
+                    <a class="text-body" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>
+                </h6>
+                <span class="ml-auto text-muted small no-break project-stars">
+                    <i class="fas fa-star"></i> {{ p.stars }}
+                </span>
+            </div>
+
+            {% if p.description != "" %}
+            <p class="small text-muted mb-2 project-desc">{{ p.description }}</p>
+            {% endif %}
+
+            <div class="mt-auto d-flex align-items-center small text-muted flex-wrap">
+                {% if p.language != "" %}
+                <span class="mr-3 no-break">
+                    <i class="fas fa-circle" style="color: {{ lang_color }}"></i> {{ p.language }}
+                </span>
+                {% endif %}
+
+                {% unless include.compact %}
+                {% if p.forks > 0 %}
+                <span class="mr-3 no-break"><i class="fas fa-code-branch"></i> {{ p.forks }}</span>
+                {% endif %}
+                {% if p.updated != "" %}
+                <span class="mr-3 no-break"><i class="far fa-clock"></i> {{ p.updated }}</span>
+                {% endif %}
+                {% endunless %}
+
+                {% if p.homepage != "" %}
+                <a class="mr-3 no-break text-muted" href="{{ p.homepage }}" target="_blank" rel="noopener">
+                    <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+                {% endif %}
+
+                <a class="ml-auto no-break" href="{{ p.url }}" target="_blank" rel="noopener">
+                    GitHub <i class="fas fa-angle-double-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

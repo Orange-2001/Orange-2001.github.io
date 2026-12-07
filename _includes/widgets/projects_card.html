@@ -4,11 +4,19 @@
         <a href="{{ '/projects' | relative_url }}">(view all <i class="fas fa-angle-double-right"></i>)</a>
     </h6>
     <div class="p-3">
-        <div class="row"
-             data-github-projects
-             data-compact="true"
-             data-limit="{{ site.data.display.projects_preview_count }}"
-             data-config='{{ site.data.projects | jsonify | escape }}'>
+        <div class="row">
+            {% assign limit = site.data.display.projects_preview_count | default: 3 %}
+            {% for project in site.data.repos.projects limit: limit %}
+            {% include widgets/project_item.html project=project compact=true %}
+            {% endfor %}
+            {% if site.data.repos.projects.size == 0 %}
+            <div class="col-12">
+                <p class="small text-muted mb-0">
+                    No public repositories yet.
+                    <a href="https://github.com/{{ site.data.repos.github_user }}" target="_blank" rel="noopener">Open my GitHub profile</a>
+                </p>
+            </div>
+            {% endif %}
         </div>
     </div>
     <h6 class="d-block p-3 pt-0 mt-0 text-right">
