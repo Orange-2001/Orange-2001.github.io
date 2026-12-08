@@ -80,6 +80,14 @@
                         {% endif %}
                     </div>
                 </div>
+
+                {% if site.data.display.visitor_counter %}
+                <div class="row pt-1">
+                    <div class="col text-center small text-muted" id="visitor-counter" style="visibility: hidden;">
+                        <i class="fas fa-eye mr-1"></i><span id="visitor-count">0</span> <span id="visitor-word">visits</span>
+                    </div>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>

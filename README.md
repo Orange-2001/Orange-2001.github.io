@@ -113,6 +113,22 @@ pip install pyyaml
 python scripts/fetch_projects.py
 ```
 
+### 5. 访客计数
+
+首页个人信息卡底部的「👁 N visits」是站点总访问量。配置在 `_data/display.yml`：
+
+```yaml
+visitor_counter: true          # 设为 false 即可隐藏
+visitor_counter_url: https://abacus.jasoncameron.dev/hit/orange-2001.github.io/visits
+```
+
+工作原理：每次打开任意页面，`assets/js/visitors.js` 请求一次 `visitor_counter_url`，该服务把计数加一并返回 `{"value": N}`；只有首页（`profile_card_mini.html`）把这个数字显示出来。
+
+- 计数是**站点级总访问量**（PV）：打开任何页面都会 +1，同一人刷新也会重复计；
+- 无需注册、无需后端；服务不可达时计数行自动隐藏，不会出现「0」或空行；
+- 想换服务（例如改用不蒜子 busuanzi），只要把 `visitor_counter_url` 换成对应接口，并让 `visitors.js` 解析其返回格式即可；
+- 计数从上线日开始累计，之前的访问不会补计。
+
 ## 部署
 
 推送到 main 即自动触发 GitHub Pages 构建（约 1 分钟）：
