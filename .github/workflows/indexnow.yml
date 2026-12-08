@@ -1,0 +1,25 @@
+name: Ping search engines (IndexNow)
+
+# Ask Bing / Yandex / Seznam / Naver to re-crawl the site whenever it changes,
+# without any webmaster account: IndexNow authenticates through the key file
+# published at https://orange-2001.github.io/<key>.txt.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for GitHub Pages to finish publishing
+        run: sleep 90
+
+      - name: Submit URLs to IndexNow
+        run: python3 scripts/indexnow.py
