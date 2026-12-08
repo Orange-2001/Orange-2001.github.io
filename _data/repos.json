@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-07",
-  "github_user": "Orange-2001",
+  "generated_at": "2026-12-08",
+  "github_user": "PeichengLiu2001",
   "projects": [
     {
       "name": "Personal Academic Homepage",
-      "repo": "Orange-2001.github.io",
+      "repo": "PeichengLiu2001.github.io",
       "description": "Source of this website: a static academic homepage with publications, news, and an automatically synced GitHub project showcase.",
       "language": "HTML",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "updated": "today",
-      "url": "https://github.com/Orange-2001/Orange-2001.github.io",
-      "homepage": ""
+      "url": "https://github.com/PeichengLiu2001/PeichengLiu2001.github.io",
+      "homepage": "https://peichengliu2001.github.io/"
     }
   ]
 }

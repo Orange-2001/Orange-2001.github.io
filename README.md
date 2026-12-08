@@ -2,7 +2,7 @@
 
 基于 [luost26/academic-homepage](https://github.com/luost26/academic-homepage)（Jekyll + Bootstrap）搭建的个人学术主页，并额外加入了 **GitHub 项目展示**。
 
-- 线上地址：<https://orange-2001.github.io/>
+- 线上地址：<https://peichengliu2001.github.io/>
 - 部署方式：GitHub Pages，main 分支根目录直接构建（Jekyll）
 
 ## 目录结构
@@ -45,7 +45,7 @@ jekyll serve            # 打开 http://127.0.0.1:4000
 primary_name: "Peicheng Liu"
 positions: ["PhD Student", "Space Engineering University"]
 email: "lpcemail@163.com"
-github: "Orange-2001"
+github: "PeichengLiu2001"
 orcid: "0009-0004-7278-4227"
 portrait_url: "/assets/images/photos/portrait.jpg"
 short_bio: |
@@ -87,13 +87,13 @@ links:
 配置写在 `_data/projects.yml`：
 
 ```yaml
-github_user: "Orange-2001"     # GitHub 用户名
+github_user: "PeichengLiu2001"     # GitHub 用户名
 exclude:                       # 不想展示的仓库
   - Orange.github.io
 featured:                      # 置顶（按顺序）
-  - Orange-2001.github.io
+  - PeichengLiu2001.github.io
 overrides:                     # 覆盖标题/简介（GitHub 上没写 description 时很有用）
-  Orange-2001.github.io:
+  PeichengLiu2001.github.io:
     name: "Personal Academic Homepage"
     description: "Source of this website ..."
 ```
@@ -119,6 +119,7 @@ python scripts/fetch_projects.py
 
 ```yaml
 visitor_counter: true          # 设为 false 即可隐藏
+# 命名空间仍是改名前的 orange-2001.github.io，故意不改：换了就等于清零
 visitor_counter_url: https://abacus.jasoncameron.dev/hit/orange-2001.github.io/visits
 ```
 

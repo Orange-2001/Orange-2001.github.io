@@ -14,6 +14,7 @@ projects_preview_count: 3
 # Set visitor_counter to false to hide the line, or point visitor_counter_url
 # at another service (e.g. busuanzi) to switch providers.
 visitor_counter: true
+# 命名空间沿用改名前的 orange-2001.github.io，换个 key 就等于把访客数清零
 visitor_counter_url: https://abacus.jasoncameron.dev/hit/orange-2001.github.io/visits
 
 # Feel free to replace the footer text if you would like to, but I will greatly appreciate it

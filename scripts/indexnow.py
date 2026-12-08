@@ -18,7 +18,7 @@ import json
 import sys
 import urllib.request
 
-HOST = "orange-2001.github.io"
+HOST = "peichengliu2001.github.io"
 BASE = f"https://{HOST}"
 INDEXNOW_KEY = "b685876a39a94e35b0ce38c8ca692d7b"
 DEFAULT_PATHS = ["/", "/publications.html", "/projects.html"]

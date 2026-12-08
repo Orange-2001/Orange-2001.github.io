@@ -1,6 +1,6 @@
 # Site settings
 baseurl: "" # user site served from the repository root
-url: "https://orange-2001.github.io" # canonical host, used by sitemap / canonical / og:url
+url: "https://peichengliu2001.github.io" # canonical host, used by sitemap / canonical / og:url
 lang: en
 title: "Peicheng Liu"
 description: "Academic homepage of Peicheng Liu (刘沛城) — PhD student at Space Engineering University working on Rydberg atoms, quantum control, microwave sensing, and exciton-polariton condensates."
