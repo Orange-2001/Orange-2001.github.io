@@ -26,6 +26,14 @@
                     </div>
                 </div>
 
+                {% if site.data.profile.secondary_name and site.data.profile.secondary_name != "" %}
+                <div class="row">
+                    <div class="col text-center small text-muted" style="margin-top: -0.4rem;">
+                        {{ site.data.profile.secondary_name }}
+                    </div>
+                </div>
+                {% endif %}
+
                 <div class="row small">
                     <div class="col text-center">
                         {% for position in site.data.profile.positions %}
